@@ -30,7 +30,7 @@ Canvas notifications, calendars and to-do apps tell you what exists. They don't 
 
 ## Install
 
-1. Download `clarity-1.0.0.zip` from [Releases](../../releases) and unzip it.
+1. Download **Source code (zip)** from the [latest release](../../releases/latest) and unzip it.
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the unzipped folder.
 3. Make sure you're logged into Canvas and PrairieLearn in Chrome, then click **Scan my week**.
 

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Clarity: one clear thing to do",
+  "short_name": "Clarity",
+  "version": "1.0.0",
+  "description": "Your Canvas, PrairieLearn, Outlook and applications as bubbles. Pop the biggest one. It pops itself when you submit.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Clarity", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" } },
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "side_panel": { "default_path": "src/ui/panel.html" },
+  "chrome_url_overrides": { "newtab": "src/ui/home.html" },
+  "permissions": ["storage", "alarms", "sidePanel", "notifications", "offscreen", "scripting"],
+  "host_permissions": [
+    "https://canvas.illinois.edu/*",
+    "https://*.instructure.com/*",
+    "https://us.prairielearn.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.live.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "content_scripts": [
+    { "matches": ["https://canvas.illinois.edu/*", "https://*.instructure.com/*"], "js": ["src/content/canvas.js"], "run_at": "document_idle" },
+    { "matches": ["https://us.prairielearn.com/pl/course_instance/*"], "js": ["src/content/prairielearn.js"], "run_at": "document_idle" },
+    { "matches": ["https://outlook.office.com/mail/*", "https://outlook.office365.com/mail/*", "https://outlook.live.com/mail/*"], "js": ["src/content/outlook.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["src/core/canvas.js"], "matches": ["https://canvas.illinois.edu/*", "https://*.instructure.com/*"] },
+    { "resources": ["src/core/prairielearn.js"], "matches": ["https://us.prairielearn.com/*"] },
+    { "resources": ["src/core/signals.js"], "matches": ["https://*/*"] }
+  ]
+}

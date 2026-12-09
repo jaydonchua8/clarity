@@ -1,0 +1,16 @@
+{
+  "name": "clarity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clarity: one clear thing to do. A Chrome extension that turns Canvas, PrairieLearn, Outlook and applications into bubbles.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node test/e2e/run.mjs",
+    "zip": "node scripts/zip.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

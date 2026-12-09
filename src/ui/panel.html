@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clarity</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body data-mode="panel">
+  <header class="bar">
+    <div class="brand"><span class="dot"></span>Clarity</div>
+    <div class="actions">
+      <button id="syncBtn" class="ghost" title="Sync">Sync</button>
+      <button id="addBtn" class="primary">+</button>
+      <button id="settingsBtn" class="ghost icon" title="Settings" aria-label="Settings">&#9881;</button>
+    </div>
+  </header>
+  <div class="stats panel-stats" id="stats"></div>
+  <div id="banner" class="banner" hidden></div>
+  <section id="suggestions" class="suggestions" hidden></section>
+  <main id="field" class="field" aria-label="Your bubbles"></main>
+  <div id="empty" class="empty" hidden><h2>Nothing to pop.</h2><p>Sync or add a bubble.</p></div>
+  <p id="syncStatus" class="sync-status"></p>
+  <aside id="drawer" class="drawer" hidden aria-label="Bubble details">
+    <button class="close" data-close="drawer" aria-label="Close">&times;</button>
+    <input id="dTitle" class="d-title" aria-label="Title">
+    <div id="dMeta" class="d-meta"></div>
+    <div id="dWhy" class="d-why"></div>
+    <h3>Steps</h3>
+    <ul id="dSubs" class="subs"></ul>
+    <form id="dAddSub" class="add-sub">
+      <input id="dSubTitle" placeholder="Add a step" aria-label="New step">
+      <select id="dSubDiff" aria-label="Difficulty"><option value="easy">easy</option><option value="medium" selected>medium</option><option value="hard">hard</option></select>
+      <button>Add</button>
+    </form>
+    <div class="d-row"><label>Due <input id="dDue" type="datetime-local"></label></div>
+    <div class="d-actions">
+      <button id="dBreak" class="ghost">Break it down</button>
+      <a id="dOpen" class="ghost btn" target="_blank" rel="noopener">Open</a>
+      <button id="dPop" class="primary">Pop it</button>
+    </div>
+    <button id="dRemove" class="link danger">Remove bubble</button>
+  </aside>
+  <dialog id="addDlg">
+    <form id="addForm" method="dialog">
+      <h2>New bubble</h2>
+      <label>What is it? <input name="title" required></label>
+      <label>Type
+        <select name="type">
+          <option value="application">Application</option><option value="hackathon">Hackathon</option><option value="event">Event</option>
+          <option value="class">Class</option><option value="project">Project</option><option value="assignment">Assignment</option><option value="other">Other</option>
+        </select>
+      </label>
+      <label>Due <input name="due" type="datetime-local"></label>
+      <label>Link <input name="url" type="url"></label>
+      <label>Match words <input name="match" placeholder="company name"></label>
+      <div class="dlg-actions"><button value="cancel" formnovalidate class="ghost">Cancel</button><button value="ok" class="primary">Add</button></div>
+    </form>
+  </dialog>
+  <dialog id="setDlg">
+    <form id="setForm" method="dialog">
+      <h2>Settings</h2>
+      <label>Canvas address <input name="canvasHost"></label>
+      <label class="check"><input type="checkbox" name="plEnabled"> Sync PrairieLearn</label>
+      <label class="check"><input type="checkbox" name="anywhere"> Detect application pages anywhere</label>
+      <label>Morning brief hour <input name="morningHour" type="number" min="0" max="23"></label>
+      <label>Anthropic API key <input name="aiKey" type="password" autocomplete="off"></label>
+      <label>Model <input name="aiModel"></label>
+      <div id="sourceStatus" class="hint"></div>
+      <div class="dlg-actions"><button type="button" id="deleteAll" class="link danger">Delete all data</button><button value="cancel" formnovalidate class="ghost">Close</button><button value="ok" class="primary">Save</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="home.js"></script>
+</body>
+</html>

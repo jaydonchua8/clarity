@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run e2e
+      - run: npm run zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clarity-extension
+          path: dist/*.zip

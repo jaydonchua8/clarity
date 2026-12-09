@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarity: one clear thing to do</title>
+<meta name="description" content="A Chrome extension that turns Canvas, PrairieLearn, Outlook and your applications into bubbles. Pop the biggest one. It pops itself when you submit.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0d1020; --ink:#eef0ff; --muted:#9aa0c3; --accent:#5b6cff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 700px at 50% 0%, #1a2045, var(--bg)); color:var(--ink); font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 22px 80px; }
+  nav { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; }
+  nav img { width:28px; height:28px; border-radius:7px; }
+  nav a { margin-left:auto; color:var(--muted); font-weight:500; text-decoration:none; font-size:15px; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height:1.05; margin: 64px 0 16px; letter-spacing:-1px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 640px; line-height:1.5; }
+  .cta { display:flex; gap:12px; margin: 28px 0 48px; flex-wrap:wrap; }
+  .btn { padding: 12px 22px; border-radius: 999px; text-decoration:none; font-weight:600; border:1px solid #2a3060; color:var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); }
+  .shot { width:100%; border-radius: 18px; border:1px solid #262c4f; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 56px; }
+  .card { background: rgba(255,255,255,.03); border:1px solid #262c4f; border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin:0; color: var(--muted); line-height:1.5; font-size: 15px; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><img src="icon.png" alt="">Clarity <a href="https://github.com/jaydonchua8/clarity">GitHub</a></nav>
+  <h1>One clear thing to do.</h1>
+  <p class="lead">Canvas, PrairieLearn, Outlook and your applications, as bubbles. The biggest one is what to do right now. It pops itself when you submit.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/jaydonchua8/clarity/releases/latest">Download for Chrome</a>
+    <a class="btn" href="https://github.com/jaydonchua8/clarity#install">How to install</a>
+  </div>
+  <img class="shot" src="screenshots/home.png" alt="Clarity home screen with bubbles sized by urgency">
+  <div class="grid">
+    <div class="card"><h3>Reminders aren't a plan</h3><p>Notifications tell you what exists. Clarity tells you what to do now, and keeps everything else small and quiet.</p></div>
+    <div class="card"><h3>No setup</h3><p>It uses the Canvas and PrairieLearn logins already in your browser. Install it and your week shows up.</p></div>
+    <div class="card"><h3>Pops itself</h3><p>Canvas submission, 100% on PrairieLearn, or a "thank you for applying" email or page. You don't check boxes.</p></div>
+    <div class="card"><h3>Steps shrink it</h3><p>Finish a step and the bubble shrinks. Leave it alone and it grows as the deadline gets closer.</p></div>
+    <div class="card"><h3>A finish line</h3><p>When nothing else is due today, you're done. Anything more is a bonus.</p></div>
+    <div class="card"><h3>Your data stays yours</h3><p>Everything lives in your browser. One button deletes all of it.</p></div>
+  </div>
+  <footer>Built by <a href="https://jaydonchua8.github.io/">Jaydon Chua</a> at UIUC. <a href="https://github.com/jaydonchua8/clarity/blob/main/PRIVACY.md">Privacy</a></footer>
+</div>
+</body>
+</html>
